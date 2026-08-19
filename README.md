@@ -12,6 +12,14 @@ this notebook produced, including a hyperparameter-search result that
 turned out more interesting (and more honestly reported) than a clean
 textbook answer.
 
+> **⚠️ This notebook will not run out of the box, for two separate
+> reasons.** (1) It depends on `lending-club-data.csv`, a course-provided
+> dataset not included in this repo (not redistributed — see Known
+> Limitations) — cloning and running immediately will fail on the first
+> data-loading cell with `FileNotFoundError`. (2) The tree-visualization
+> code needs the **Graphviz system binary** installed separately from the
+> `graphviz` Python package — see Known Limitations.
+
 ## What this does
 
 1. Explores the loan dataset directly (`mode_grade`, `percent_rent`) before
@@ -69,13 +77,29 @@ aggregation implemented from first principles).
   Machine Learning Specialization); the raw file isn't available to
   include here. To rerun, supply a matching CSV with loan grade, payment
   history, and safety-label columns in the same directory.
+- **Tree visualization needs a system-level Graphviz install, not just the
+  Python package.** `draw_tree()` calls `sklearn.tree.export_graphviz`
+  and renders it via the `graphviz` Python package, which is a thin
+  wrapper around the `dot` command-line tool. `pip install graphviz` alone
+  is not enough — the Graphviz binary itself must be installed separately
+  (e.g. `apt install graphviz` on Linux, `brew install graphviz` on macOS,
+  or the installer from graphviz.org / `choco install graphviz` on
+  Windows, with `dot` on your `PATH`), or the visualization cells will
+  fail with `ExecutableNotFound` even though the notebook imports cleanly.
 - The `GridSearchCV` result above (`max_depth=1`) is a legitimate but
   somewhat degenerate optimum given class imbalance — see the note in
   Results. It's reported as-is rather than re-tuned after the fact.
 
 ## Running this code
 
-Requires Python with `pandas`, `numpy`, `scikit-learn`, `scipy`, and
-`matplotlib`. Open `loan_safety_decision_trees_random_forest.ipynb` in
-Jupyter, supply `lending-club-data.csv` in the same directory, and run all
-cells top to bottom.
+```
+pip install -r requirements.txt
+```
+
+You'll also need the Graphviz system binary installed separately (see
+Known Limitations above) for the tree-visualization cells to work. Then
+supply `lending-club-data.csv` in the same directory, open
+`loan_safety_decision_trees_random_forest.ipynb` in Jupyter, and run all
+cells top to bottom. Dependency versions in `requirements.txt` are
+unpinned — the exact versions originally used weren't captured, so this
+lists package names only, not a locked environment.
